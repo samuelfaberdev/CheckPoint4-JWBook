@@ -16,7 +16,7 @@ import Page404 from "./pages/Page404";
 import "./App.css";
 
 function App() {
-  const [isLogged, setIsLogged] = useState(true);
+  const [isLogged, setIsLogged] = useState(false);
 
   return isLogged ? (
     // Routes principales une fois loggé
