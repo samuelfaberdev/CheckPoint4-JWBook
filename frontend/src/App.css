@@ -18,4 +18,19 @@ body {
 
 @layer utilities {
   /* Mettre ici les class personnalisées comme dans du CSS classique */
+  .chapter-button {
+    @apply py-2 px-4 text-xl font-semibold rounded-full bg-[#F02828] text-white max-w-[600px];
+  }
+
+  .chapter-input {
+    @apply py-2 px-4 text-xl font-semibold rounded-full bg-white text-black text-center;
+  }
+
+  .chapter {
+    @apply bg-white text-black h-[60vh] overflow-y-auto w-full max-w-[736px] rounded-lg p-6 mx-4 first-letter:text-3xl first-letter:text-[#F02828] text-lg font-medium;
+  }
+
+  p {
+    @apply pb-2;
+  }
 }
