@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import PropTypes from "prop-types";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -24,14 +23,20 @@ export default function Navbar() {
           <br />
           {localStorage.getItem("userName")}
         </h1>
-        <Link to="/" className="flex">
+        <button
+          onClick={() => {
+            navigate(`/chapitre/1`);
+            window.location.reload();
+          }}
+          className="flex"
+        >
           <img
             className="px-3 h-[24px]"
             src="/assets/images/navbar/logo_newgame.png"
             alt=""
           />
           Nouvelle partie
-        </Link>
+        </button>
       </div>
       <div className=" flex flex-col gap-8">
         <Link to="/faq" className="flex">
@@ -62,8 +67,3 @@ export default function Navbar() {
     </div>
   );
 }
-
-Navbar.propTypes = {
-  setIsLogged: PropTypes.func.isRequired,
-  user: PropTypes.object.isRequired,
-};
