@@ -2,12 +2,16 @@ import { Routes, Route } from "react-router-dom";
 import { useState } from "react";
 
 // import des layouts
-import LayoutMain from "./layouts/LayoutMain";
 import LayoutConnect from "./layouts/LayoutConnect";
 
 // import des pages
 import TestPage from "./pages/TestPage";
+import LoginPage from "./pages/LoginPage";
+import SignUpPage from "./pages/SignUpPage";
+import FAQPage from "./pages/FAQPage";
+
 // import des composants
+import Navbar from "./components/Navbar";
 
 // import de la 404
 import Page404 from "./pages/Page404";
@@ -17,21 +21,40 @@ import "./App.css";
 
 function App() {
   const [isLogged, setIsLogged] = useState(false);
+  const [user, setUser] = useState({
+    name: "Aventurier",
+  });
 
   return isLogged ? (
     // Routes principales une fois loggé
-    <LayoutMain setIsLogged={setIsLogged}>
-      <Routes>
-        <Route path="/book" element={<TestPage />} />
-        <Route path="*" element={<Page404 />} />
-      </Routes>
-    </LayoutMain>
+    <>
+      <Navbar setIsLogged={setIsLogged} user={user} />
+      <main className="bg-main bg-no-repeat bg-cover h-[100vh] overflow-y-auto ml-64">
+        <div className="bg-[#000000CC] h-[100vh] pt-10">
+          <Routes>
+            <Route path="/" element={<TestPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="*" element={<Page404 user={user} />} />
+          </Routes>
+        </div>
+      </main>
+    </>
   ) : (
     // Routes de connexion et oublie mot de passe
     <LayoutConnect>
       <Routes>
-        <Route path="/" element={<TestPage />} />
-        <Route path="*" element={<Page404 />} />
+        <Route
+          path="/"
+          element={
+            <LoginPage
+              user={user}
+              setUser={setUser}
+              setIsLogged={setIsLogged}
+            />
+          }
+        />
+        <Route path="/signup" element={<SignUpPage />} />
+        <Route path="*" element={<Page404 user={user} />} />
       </Routes>
     </LayoutConnect>
   );
