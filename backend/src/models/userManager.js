@@ -1,15 +1,8 @@
 const db = require("./index");
 
 const createUser = (user) => {
-  const SQL =
-    "INSERT INTO user(lastname, firstname, email, hashedPassword, birthday) VALUES (?, ?, ?, ?, ?)";
-  return db.query(SQL, [
-    user.lastname,
-    user.firstname,
-    user.email,
-    user.hashedPassword,
-    user.birthday,
-  ]);
+  const SQL = "INSERT INTO user(name, email, hashedPassword) VALUES (?, ?, ?)";
+  return db.query(SQL, [user.name, user.email, user.hashedPassword]);
 };
 
 const findByEmail = (user) => {
@@ -18,8 +11,7 @@ const findByEmail = (user) => {
 };
 
 const findAllUser = () => {
-  const SQL =
-    "SELECT id, lastname, firstname, email, birthday, adminStatus FROM user";
+  const SQL = "SELECT * FROM user";
   return db.query(SQL);
 };
 
