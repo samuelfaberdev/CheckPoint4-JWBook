@@ -17,6 +17,8 @@ const {
   verifyPassword,
 } = require("./controllers/authControllers");
 
+const chapterControllers = require("./controllers/chapterControllers");
+
 // Gestion login/logout des utilisateurs (admin et user)
 
 router.post("/login", recognizeUser, verifyPassword);
@@ -31,5 +33,9 @@ router.put("/users/:id", hashPassword, userControllers.putOneUser);
 router.put("/users/:id/password", hashPassword, userControllers.updatePwd);
 router.put("/users/:id/admin", userControllers.adminStatus);
 router.delete("/users/:id", userControllers.deleteOneUser);
+
+// Gestion des chapitres
+
+router.get("/chapters/:id", chapterControllers.getOneChapter);
 
 module.exports = router;
