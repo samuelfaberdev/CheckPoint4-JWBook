@@ -5,7 +5,7 @@ export default function Layout({ children, setIsLogged }) {
   return (
     <>
       <Navbar setIsLogged={setIsLogged} />
-      <main className="bg-main bg-no-repeat bg-right h-[100vh] overflow-y-auto ml-64 pt-10">
+      <main className="bg-no-repeat bg-right h-[100vh] overflow-y-auto ml-64 pt-10">
         {children}
       </main>
     </>
@@ -14,4 +14,5 @@ export default function Layout({ children, setIsLogged }) {
 
 Layout.propTypes = {
   children: PropTypes.node.isRequired,
+  setIsLogged: PropTypes.func.isRequired,
 };

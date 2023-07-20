@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import PropTypes from "prop-types";
 
-export default function Navbar({ setIsLogged }) {
+export default function Navbar({ setIsLogged, user }) {
   const navigate = useNavigate();
 
   const logOut = () => {
@@ -10,27 +11,29 @@ export default function Navbar({ setIsLogged }) {
   };
 
   return (
-    <div className="bg-[#002743] text-white flex flex-col w-64 p-8 h-[100vh] fixed justify-between font-bold">
+    <div className="bg-[black] text-white flex flex-col w-64 p-8 h-[100vh] fixed justify-between font-bold">
       <div className="flex flex-col gap-12">
         <img
-          className="h-[80px]"
-          src="/assets/images/navbar/logo_emmaus.svg"
-          alt=""
+          className="border-4 rounded-full"
+          src="/assets/logo_jw.png"
+          alt="Logo Jurassic World"
         />
         <h1 className="text-center text-2xl font-bold">
-          Bienvenue <br /> John
+          Bienvenue
+          <br />
+          {user.name}
         </h1>
-        <Link to="/app/" className="flex">
+        <Link to="/" className="flex">
           <img
-            className="px-3"
-            src="/assets/images/navbar/logo_add.svg"
+            className="px-3 h-[24px]"
+            src="/assets/images/navbar/logo_newgame.png"
             alt=""
           />
-          Nouvelle entrée
+          Nouvelle partie
         </Link>
       </div>
       <div className=" flex flex-col gap-8">
-        <Link to="/app/faq" className="flex">
+        <Link to="/faq" className="flex">
           <img
             className="px-3"
             src="/assets/images/navbar/logo_faq.svg"
@@ -38,14 +41,14 @@ export default function Navbar({ setIsLogged }) {
           />
           FAQ
         </Link>
-        <button className="flex">
+        {/* <button className="flex">
           <img
             className="px-3"
             src="/assets/images/navbar/logo_parametre.svg"
             alt=""
           />
           Paramètres
-        </button>
+        </button> */}
         <button onClick={logOut} className="flex">
           <img
             className="px-3"
@@ -58,3 +61,8 @@ export default function Navbar({ setIsLogged }) {
     </div>
   );
 }
+
+Navbar.propTypes = {
+  setIsLogged: PropTypes.func.isRequired,
+  user: PropTypes.object.isRequired,
+};
