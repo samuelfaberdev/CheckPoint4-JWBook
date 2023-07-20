@@ -2,12 +2,13 @@ import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 
-export default function Navbar({ setIsLogged, user }) {
+export default function Navbar() {
   const navigate = useNavigate();
 
   const logOut = () => {
-    setIsLogged(false);
+    localStorage.clear();
     navigate("/");
+    window.location.reload();
   };
 
   return (
@@ -21,7 +22,7 @@ export default function Navbar({ setIsLogged, user }) {
         <h1 className="text-center text-2xl font-bold">
           Bienvenue
           <br />
-          {user.name}
+          {localStorage.getItem("userName")}
         </h1>
         <Link to="/" className="flex">
           <img

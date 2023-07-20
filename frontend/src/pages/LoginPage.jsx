@@ -16,12 +16,12 @@ import Copyright from "../components/Copyright";
 
 const defaultTheme = createTheme();
 
-export default function LoginPage({ setIsLogged, setUser }) {
+export default function LoginPage({ setUser }) {
   const API = import.meta.env.VITE_BACKEND_URL;
 
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
 
@@ -40,7 +40,9 @@ export default function LoginPage({ setIsLogged, setUser }) {
           name: res.data.user.name,
           email: res.data.user.email,
         });
-        setIsLogged(true);
+        localStorage.setItem("userId", res.data.user.id);
+        localStorage.setItem("userName", res.data.user.name);
+        localStorage.setItem("userEmail", res.data.user.email);
         navigate("/");
       })
       .catch((err) => console.error(err.response.data.message));
@@ -85,7 +87,7 @@ export default function LoginPage({ setIsLogged, setUser }) {
             <Box
               component="form"
               noValidate
-              onSubmit={handleSubmit}
+              onSubmit={handleLogin}
               sx={{ mt: 1 }}
             >
               <TextField

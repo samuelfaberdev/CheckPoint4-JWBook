@@ -20,21 +20,25 @@ import Page404 from "./pages/Page404";
 import "./App.css";
 
 function App() {
-  const [isLogged, setIsLogged] = useState(false);
   const [user, setUser] = useState({
     name: "Aventurier",
   });
 
-  return isLogged ? (
+  const getUserName = localStorage.getItem("userName");
+  const getEmail = localStorage.getItem("userEmail");
+
+  console.log(user);
+
+  return getUserName && getEmail ? (
     // Routes principales une fois loggé
     <>
-      <Navbar setIsLogged={setIsLogged} user={user} />
+      <Navbar user={user} />
       <main className="bg-main bg-no-repeat bg-cover h-[100vh] overflow-y-auto ml-64">
         <div className="bg-[#000000CC] h-[100vh] pt-10">
           <Routes>
             <Route path="/" element={<TestPage />} />
             <Route path="/faq" element={<FAQPage />} />
-            <Route path="*" element={<Page404 user={user} />} />
+            <Route path="*" element={<Page404 />} />
           </Routes>
         </div>
       </main>
@@ -49,12 +53,11 @@ function App() {
             <LoginPage
               user={user}
               setUser={setUser}
-              setIsLogged={setIsLogged}
             />
           }
         />
         <Route path="/signup" element={<SignUpPage />} />
-        <Route path="*" element={<Page404 user={user} />} />
+        <Route path="*" element={<Page404 />} />
       </Routes>
     </LayoutConnect>
   );
