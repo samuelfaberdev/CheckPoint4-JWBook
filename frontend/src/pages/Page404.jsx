@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import { Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
@@ -42,7 +41,3 @@ export default function Page404() {
     </div>
   );
 }
-
-Page404.propTypes = {
-  user: PropTypes.object.isRequired,
-};
