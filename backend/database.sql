@@ -260,10 +260,367 @@ INSERT INTO `chapter` VALUES
 </p>
 <p>— Laisse ! crie Kenji. On n'a pas le temps !</p>
 <p>Est-ce aussi ton avis ?</p>", 0, "Ecouter ton ami et décider de continuer sans masque", 7, "Jouer la prudence et perdre quelques précieuses secondes pour en chausser un", 6, NULL, NULL),
-(5, "Chapitre 5", 0, "La droite ?", 9, "La gauche ?", 8, NULL, NULL),
-(6, "Chapitre 6", 0, "FIN ! Ton aventure, hélas, s'arrête tristement ici. Libre à toi, cependant, de ne pas rester sur cet échec et de retourner en arrière pour recommencer ton enquête et prendre, cette fois, de meilleures décisions !", 3, NULL, NULL, NULL, NULL),
-(7, "Chapitre 7", 0, "FIN ! Ton aventure, hélas, s'arrête tristement ici. Libre à toi, cependant, de ne pas rester sur cet échec et de retourner en arrière pour recommencer ton enquête et prendre, cette fois, de meilleures décisions !", 3, NULL, NULL, NULL, NULL),
-(8, "Chapitre 8", 0, "Aller à la suite", 10, NULL, NULL, NULL, NULL),
-(9, "Chapitre 9", 0, "Continuer", 10, NULL, NULL, NULL, NULL),
-(10, "Chapitre 10", 1, "Tu n'as pas d'autre choix que de réussir cette énigme, car la porte ne s'ouvrira pas d'une autre façon et les flammes seront bientôt là... Dépêche-toi !", 11, NULL, NULL, NULL, NULL),
-(11, "Chapitre 11", 0, "BRAVO ! L'histoire s'arrête pour le moment ici... To be continued...", 11, NULL, NULL, NULL, NULL);
+(5, "<p>
+  Tu sautes avec autant de puissance que tu le peux et tu parviens à agripper à
+  la grille d'aération qui protège le conduit. Elle cède sous ton poids, comme
+  tu l'avais prévu et dévoile un trou dans le plafond. Votre salut ?
+</p>
+<p>
+  Tu hurles en direction de Kenji pour lui dire que tu as trouvé un moyen de
+  fuir ce lieu maudit. Tu te brises presque les cordes vocales pour le prévenir
+  car la sirène est de plus en plus stridente. Ton ami peine à te rejoindre. Il
+  est courbé en deux et a posé une main devant sa bouche et son nez pour éviter
+  de respirer le gaz.
+</p>
+<p>
+  — C'est mortel, là-bas, t'explique-t-il, après avoir été secoué par une quinte
+  de toux.
+</p>
+<p>Tu lui montres le conduit d'aération qui s'ouvre dans le plafond.</p>
+<p>— Bien joué ! dit-il.</p>
+<p>Tu ne le vois pas sourire dans la pénombre, mais tu le devines.</p>
+<p>
+  Tu passes le premier et tu te hisses dans le conduit. Heureusement que tu n'as
+  jamais négligé le sport, à l'école, et que tu allais souvent courir avec ton
+  père, avant, le dimanche ! Te voilà à quatre pattes dans cette gangue de tôle
+  et d'acier. Kenji est derrière toi, il s'est lestement hissé à niveau. Enfin
+  une atmosphère sans gaz ! De plus, les bruits de l'alarme sont un peu
+  atténués, là-haut. Mais ça ne va pas durer, vous êtes encore loin d'être
+  sortis d'affaire...
+</p>
+<p>
+  Tu es en tête de l'expédition et tu avances rapidement. Tu fais tout de même
+  attention à ne pas t'écorcher les genoux en passant sur les joints.
+</p>
+<p>Le conduit est une longue ligne droite pour le moment.</p>
+<p>
+  — Ça y est ! souffle Kenji, on a dû sortir du laboratoire... On n'est plus
+  au-dessus !
+</p>
+<p>
+  En effet, à travers une grille, sous vos genoux, vous distinguez les aspects
+  d'une nouvelle pièce. Ici, pas de gaz, mais ça ne vaut pas mieux : il y a un
+  début d'incendie et de grandes flammes rouges et orange vont bientôt s'élever
+  à votre hauteur.
+</p>
+<p>— Avance ! hurle Kenji.</p>
+<p>Tu accélères encore le rythme car le conduit est brûlant sous tes paumes.</p>
+<p>
+  Une dizaine de mètres plus loin, vous arrivez à une intersection. Vous pouvez
+  prendre soit vers la droite, soit vers la gauche. Tu te retournes et tu lis
+  sur le visage de ton ami qu'il te laisse choisir. C'est du pile ou face, non ?
+</p>
+<p>
+  Pas sûr. À droite, le conduit est obscur. À gauche, il y a comme une lueur
+  rosâtre, tout au fond...
+</p>
+<p>Quelle direction vas-tu choisir ?</p>", 0, "La droite ?", 9, "La gauche ?", 8, NULL, NULL),
+(6, "<p>
+  Tu fonces en direction de l'armoire vitrée qui contient les deux masques. Mais
+  elle est verrouillée, protégée par un code de sécurité... Le boîtier à dix
+  chiffres te nargue un peu. Tu ne vas pas te laisser abattre pour autant, car
+  tu es persuadé que votre salut passe par ces deux masques. Tu testes la
+  résistance de la vitre en tapant dessus avec ton poing fermé. En fait, il
+  s'agit de plexiglas, et non de verre. Est-ce une bonne nouvelle ? Pas sûr, car
+  il y a des plastiques bien plus solides que le verre. Il faudrait que tu
+  trouves un marteau, ou au moins un objet qui te permette de casser cette
+  maudite protection...
+</p>
+<p>— Qu'est-ce que tu fais ? hurle Kenji. Viens plutôt m'aider !</p>
+<p>
+  Tu abats ton poing une dernière fois, mais la protection ne se fissure même
+  pas. Inutile d'insister.
+</p>
+<p>
+  Trouver un objet. Un marteau, une agrafeuse, une paire de ciseaux... Quelque
+  chose qui ferait l'affaire...
+</p>
+<p>
+  Tu slalomes entre les bureaux et les paillasses pour tenter de trouver cet
+  objet. Mais le gaz se diffuse de plus en plus rapidement et, ton esprit tout
+  entier consacré à tes recherches, tu ne penses même pas à bloquer ta
+  respiration de temps en temps.
+</p>
+<p>Tu sens que ton esprit vacille. Tu vois de plus en plus flou. Tu titubes.</p>
+<p>Un marteau... Des ciseaux... Une...</p>
+<p>
+  Tu t'affales sur un bureau. L'air te manque. Tu n'as même plus la force
+  d'appeler Kenji.
+</p>
+<p>Et tu perds connaissance.</p>", 0, "FIN ! Ton aventure, hélas, s'arrête tristement ici. Libre à toi, cependant, de ne pas rester sur cet échec et de retourner en arrière pour recommencer ton enquête et prendre, cette fois, de meilleures décisions !", 3, NULL, NULL, NULL, NULL),
+(7, "<p>
+  Kenji a raison : qui te dit que tu parviendras à ouvrir la vitre qui protège
+  les masques ? Tu vas perdre de précieuses secondes, et mieux vaut allier ta
+  force, ton courage et ta détermination à ceux de ton ami pour parvenir à
+  forcer la porte principale du laboratoire et à regagner la jungle. Après, il
+  sera temps pour vous de réfléchir aux conséquences de votre expédition
+  nocturne...
+</p>
+<p>— Aide-moi ! implore Kenji. Là...</p>
+<p>
+  Il hurle pour couvrir le son de la sirène et t'indique la poignée de la porte.
+</p>
+<p>
+  — On va pousser ensemble pour tenter d'ouvrir un espace. J'ai repéré un
+  cylindre en métal sur une paillasse, plus loin... En faisant pression, on peut
+  réussir à faire éclater la porte !
+</p>
+<p>Vous pouvez au moins l'espérer.</p>
+<p>
+  Alors tu prends la poignée du bas à pleines mains, tandis que Kenji saisit la
+  partie du haut. Et vous poussez de toutes vos forces.
+</p>
+<p>Ça frémit un peu... Ça bouge. Mais ça ne s'ouvre pas encore.</p>
+<p>— Allez ! hurle Kenji.</p>
+<p>Et tu cries à ton tour pour te donner du courage.</p>
+<p>
+  Le hic, dans tout ça, et après votre seconde tentative infructueuse, c'est que
+  vos efforts répétés vous demandent chaque fois de reprendre votre
+  respiration... Et vous inhalez alors du gaz... beaucoup de gaz... trop de gaz
+  ! Ta vision devient floue, ta tête te tourne et tes forces t'abandonnent. Tu
+  vois Kenji reculer en titubant avant s'étaler sur le sol, inconscient.
+</p>
+<p>Et tu ne tardes pas à le rejoindre...</p>", 0, "FIN ! Ton aventure, hélas, s'arrête tristement ici. Libre à toi, cependant, de ne pas rester sur cet échec et de retourner en arrière pour recommencer ton enquête et prendre, cette fois, de meilleures décisions !", 3, NULL, NULL, NULL, NULL),
+(8, "<p>
+  Cette lueur rosâtre t'inspire l'espoir... Tu préfères cela à l'obscurité, non
+  ? Si ce n'est pas là le début d'un incendie, évidemment... Mais tu as déjà
+  pris à gauche, et Kenji te suit de près. Vous ne pourrez plus reculer !
+</p>
+
+<p>
+  Le regard fixé sur ce point lumineux, tu continues ton avancée. Et tu
+  constates après à peine une minute que tu as certainement choisi la bonne
+  direction. Car la chaleur a diminué, la sirène ne s'est pas éteinte, mais son
+  bruit s'est estompé, et il n'y a plus aucune trace de gaz là où vous vous
+  trouvez à présent.
+</p>
+
+<p>
+  — Bravo, Darius ! s'enthousiasme Kenji. Tu es un vrai chef. Tu nous as sortis
+  d'un drôle de bazar...
+</p>
+
+<p>
+  Toi, tu te gardes bien d'être aussi triomphant que ton camarade. Bon, c'est
+  dans son caractère. Mais toi, tu sais bien que tant que vous n'êtes pas sortis
+  du laboratoire, tant que vous n'êtes pas à l'air libre, aux abords de la
+  jungle d'Isla Nublar, rien n'est gagné...
+</p>
+
+<p>
+  Quelques mètres plus loin, une grille d'aération se présente sur votre droite.
+  Une pièce qui ressemble à un bureau se trouve derrière. Tu te débarrasses de
+  la grille d'un puissant coup de pied et tu sautes à pieds joints sur le
+  bureau. Des papiers s'éparpillent dans tous les sens autour de toi, mais tu
+  n'en as que faire. Kenji t'imite. L'alarme est bien moins stridente, ici, mais
+  cela ne signifie pas que tout est de nouveau sous contrôle. Si Kenji a permis
+  à un virus informatique de s'infiltrer, le pire est peut-être à craindre...
+  Mais tu dois rester optimiste.
+</p>
+
+<p>
+  Vous sortez du bureau et tu avises un plan accroché sur un mur. Cela te permet
+  de repérer la bonne direction à prendre ! Vous vous ruez dans un même
+  mouvement vers la porte de sortie du bâtiment.
+</p>", 0, "Aller à la suite", 10, NULL, NULL, NULL, NULL),
+(9, "<p>
+  Cette lueur dans le conduit de gauche ne te dit rien qui vaille. Elle a tout
+  l'air de signifier que l'incendie déclaré dans la pièce que vous venez de
+  passer s'est propagé ailleurs dans le bâtiment et que si vous n'aviez pas pris
+  à droite, vous vous seriez dirigés tout droit vers une fournaise mortelle.
+  Kenji a l'air d'être d'accord avec toi, et il accélère, lui aussi.
+</p>
+
+<p>
+  Déjà que votre avancée se passait dans le noir... Là, après une dizaine de
+  mètres, vous ne voyez vraiment plus rien. C'est en vous fiant aux sons, et aux
+  sons seulement, que vous devez vous repérez. Le conduit se présente sous la
+  forme d'une ligne droite interminable. Et puis vous devez obliquer à droite,
+  puis à gauche, puis encore à droite... Heureusement, ce n'est pas un
+  labyrinthe, car il n'est pas possible de vous perdre : vous suivez là un
+  chemin unique. En espérant qu'il ne vous ramène pas... au laboratoire ! Ce
+  serait l'horreur.
+</p>
+
+<p>
+  Après un énième virage, au bout d'un temps qui vous a paru comme une éternité,
+  une lumière surgit d'une grille un peu plus loin, située sur votre gauche.
+  Vous vous approchez prudemment et... ô, miracle ! vous apercevez à travers les
+  stries la porte principale du laboratoire, celle qui vous permettra d'en
+  sortir et de vous réfugier dans la jungle !
+</p>
+
+<p>— Tu es un champion, Darius, soume Kenji. Bravo, mon pote !</p>
+
+<p>
+  Mais toi, tu crieras victoire une fois que vous serez sortis. .. Et quand tu
+  auras la certitude que l'intrusion de ton ami sur l'ordinateur du docteur Wu
+  n'a pas provoqué des catastrophes en série sur l'île !
+</p>
+
+<p>
+  Tu enlèves la grille d'aération d'un puissant coup de pied et tu bondis hors
+  du conduit. Kenji te suit. Après vous être dégourdi les jambes, vous foncez en
+  direction de la porte principale.
+</p>
+
+<p>Plus qu'un obstacle avant de retrouver l'air libre !</p>", 0, "Continuer", 10, NULL, NULL, NULL, NULL),
+(10, "<p>
+  Personne de ce côté du laboratoire, ni de l'autre côté, sur le terre-plein, à
+  l'extérieur. On dirait que personne n'a entendu l'alarme... Vous n'avez pas
+  encore croisé ni même aperçu le moindre adulte depuis le déclenchement de
+  l'alerte. Cela ne te dit rien qui vaille mais, une fois encore, il faut
+  reléguer cette pensée négative dans un coin de ton esprit et te concentrer sur
+  le présent...
+</p>
+
+<p>
+  Car il vous faut sortir à tout prix du laboratoire ! Derrière vous, à
+  mi-hauteur du couloir principal que vous avez emprunté à l'aller, de grosses
+  flammes soufflent dans votre direction. L'incendie se propage à une vitesse
+  folle !
+</p>
+
+<p>
+  Tu entends Kenji pester derrière toi car la carte magnétique dérobée à Dave ne
+  semble pas fonctionner.
+</p>
+
+<p>
+  — Le système a réinitialisé toutes les demandes d'accès en confinant le
+  laboratoire ! Comment va-t-on faire ?
+</p>
+
+<p>
+  Tu ne sais pas quoi répondre à ton ami. Tu n'oses pas croiser son regard comme
+  tu n'oses pas regarder les flammes progresser vers toi à toute allure...
+</p>
+
+<p>— Regarde ! dit Kenji. Il y a un boîtier à droite de la porte !</p>
+
+<p>
+  Tu te précipites à ses côtés et tu distingues en effet un petit boîtier dont
+  les touches numérotées de O à 9 clignotent toutes. Au-dessus du boîtier figure
+  un œuf de dinosaure éclos. Qu'est-ce que cela peut bien signifier ?
+</p>
+
+<p>
+  Ton cerveau fonctionne à toute vitesse. Tu réfléchis pour tenter de trouver
+  une signification à cet œuf... Et si, pour déclencher l'ouverture de la porte,
+  il fallait que tu tapes le nombre d'œufs qui étaient en train d'éclore dans la
+  salle principale du laboratoire que vous avez visité avec Kenji ? Ça se tente,
+  non ?
+</p>
+
+<p>
+  Te rappelles-tu ce nombre ? Fais appel à ta mémoire visuelle ou bien à tes
+  souvenirs en retournant en arrière... Libre à toi, du moment que tu trouves le
+  nombre exact !
+</p>", 1, "Tu n'as pas d'autre choix que de réussir cette énigme, car la porte ne s'ouvrira pas d'une autre façon et les flammes seront bientôt là... Dépêche-toi !", 11, NULL, NULL, NULL, NULL),
+(11, "<p>
+  Oui ! C'est bien onze œufs de dinosaure qui étaient en train d'éclore dans le
+  laboratoire ! Ta mémoire ne t'a jamais joué de vilains tours et, fort
+  heureusement, ce n'est pas à cet instant crucial qu'elle allait te trahir !
+</p>
+
+<p>
+  Kenji te bouscule lorsqu'il s'aperçoit que la porte du laboratoire s'ouvre en
+  délivrant son petit chuintement habituel. Mais si c'est une première victoire,
+  cela ne signifie pas que tout est gagné pour autant !
+</p>
+
+<p>
+  — Viens ! dit Kenji. Suis moi... On retourne au camp pour prévenir les autres
+  et voir avec Dave et Roxie ce qu'on peut tenter pour remettre en route le
+  système informatique de l'île... On réussira, nous n'avons pas le choix !
+</p>
+
+<p>
+  Mais à peine ton ami a-t-il terminé sa phrase qu'un puissant rugissement
+  s'élève sur votre droite. Puis un second. Et un troisième. Ce sont des cris de
+  dinosaures, tu en es certain. .. Des cris de tyrannosaures même. Et ils n'ont
+  pas l'air d'être franchement de bonne humeur !
+</p>
+
+<p>
+  C'est à cet instant que tu prends conscience que la manœuvre de Kenji a
+  forcément semé le chaos dans l'île tout entière. Si les portes des enclos se
+  sont ouvertes, alors... les créatures circulent à présent en liberté sur Isla
+  Nublar !
+</p>
+
+<p>
+  — Regarde ! crie Kenji que tu avais vu frissonner lorsqu'il avait entendu le
+  râle des bêtes.
+</p>
+
+<p>
+  Il te montre un point à l'horizon. Une lueur d'incendie, là encore. Et une
+  autre sur votre gauche, une autre sur votre droite... Est-ce la station de
+  monorail près du port ? Ou bien le dôme des ptérodactyles ? Impossible de te
+  repérer, tu es désorienté après cette course dans le conduit d'aération...
+</p>
+
+<p>
+  Ton camarade a l'air de s'être enfin rendu compte de son imprudence dans le
+  bureau de Wu. Pourquoi a- t-il cherché à pirater l'ordinateur du célèbre
+  scientifique ? Vous étiez venus pour faire une petite visite de
+  reconnaissance, rien de plus ! Mais il est trop tard pour éprouver des regrets
+  ou des remords.
+</p>
+
+<p>
+  — Je ne sais pas si on passe au camp, annonce Kenji. Il faut absolument
+  trouver le docteur Wu au plus vite, lui seul est capable de restaurer son
+  ordinateur à l'aide de la clé USB de secours qu'il garde toujours sur lui. II
+  doit se trouver dans le dôme des ptérodactyles, c'est dans la partie
+  résidentielle du dôme qu'il dort...
+</p>
+<p>Tu fronces les sourcils. Comment Kenji peut-il être aussi sûr de lui ?</p>
+
+<p>
+  — Tu crois que j'ai le temps de t'expliquer, Darius ? Je t'ai déjà dit que mon
+  père avait investi une fortune sur cette île... Et il m'a confié quelques
+  secrets !
+</p>
+
+<p>
+  OK. Alors vous devez foncer sans attendre vers le dôme. En espérant ne pas
+  trouver de trop dangereux obstacles sur votre route !
+</p>
+
+<p>
+  — Tu en penses quoi, toi ? demande ton ami. On passe prévenir les autres
+  membres de la colo, ou...
+</p>
+
+<p>
+  Kenji n'a pas le temps de terminer sa phrase car l'impensable vient de se
+  produire. Tandis que vous vous trouviez sur le terre-plein du laboratoire, à
+  la lisière de la jungle, une nuée de ptérodactyles a surgi des arbres puis
+  s'est mise à piquer dans votre direction. Le plus large d'entre eux a alors
+  ouvert ses griffes, a volé en rase- mottes au-dessus de vous et a agrippé
+  Kenji par son sweat-shirt.
+</p>
+
+<p>
+  Le temps de t'apercevoir de la manœuvre, ton ami est déjà haut dans le ciel,
+  prisonnier des griffes de la créature. Tu ne l'entends même pas hurler !
+</p>
+
+<p>
+  Tu as l'impression que ton cœur s'arrête et tu tombes à genoux sous le choc de
+  l'émotion. La nuée a disparu derrière les arbres, en direction du dôme. De
+  leur dôme qui a dû s'ouvrir sous l'effet de la manœuvre informatique de
+  Kenji... La lune n'éclaire pas cette partie du ciel. Tu te retrouves seul, le
+  laboratoire en flammes derrière toi, la jungle plongée dans l'obscurité.
+</p>
+
+<p>
+  Pourtant, tu ne dois pas te laisser abattre, non ! Ce n'est pas le moment. Tu
+  as deux bonnes raisons à présent de te rendre au dôme des ptérodactyles, à
+  l'autre bout de l'île : trouver le docteur Wu et sa clé USB... et délivrer
+  Kenji, prisonnier de ces bêtes.
+</p>
+
+<p>Tu dois réagir. Et vite.</p>", 0, "BRAVO ! L'histoire s'arrête pour le moment ici... To be continued...", 11, NULL, NULL, NULL, NULL);
