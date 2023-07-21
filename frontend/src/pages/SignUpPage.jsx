@@ -1,18 +1,28 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 export default function SignUpPage() {
   const API = import.meta.env.VITE_BACKEND_URL;
-  const [pseudo, setPseudo] = useState({});
-  const [email, setEmail] = useState({});
-  const [password, setPassword] = useState({});
-  const [passwordVerify, setPasswordVerify] = useState({});
+  const [pseudo, setPseudo] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordVerify, setPasswordVerify] = useState("");
 
   const handleRegister = async (e) => {
     e.preventDefault();
     if (password !== passwordVerify) {
-      console.log("La confirmation du mot de passe n'est pas bonne");
+      toast.warn("Le mot de passe et sa vérification ne concorde pas !", {
+        position: "top-center",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
     } else {
       try {
         const res = await axios.post(
@@ -81,9 +91,11 @@ export default function SignUpPage() {
             type="password"
             id="password-verify"
           />
-          <button className="login-button" type="submit">
-            S&apos;enregistrer
-          </button>
+          <div className="flex justify-around">
+            <button className="login-button" type="submit">
+              S&apos;enregistrer
+            </button>
+          </div>
         </form>
         <div className="mt-4 flex justify-end w-[60%]">
           <Link className="text-[#F02828]" to="/">

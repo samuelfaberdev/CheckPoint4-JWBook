@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { toast } from "react-toastify";
 import axios from "axios";
 
 export default function LoginPage() {
@@ -23,6 +24,16 @@ export default function LoginPage() {
       localStorage.setItem("userEmail", res.data.user.email);
       window.location.reload();
     } catch (error) {
+      toast.warn("Mauvais login ou mot de passe !", {
+        position: "top-center",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
       console.error(error);
     }
   };
@@ -55,9 +66,11 @@ export default function LoginPage() {
             type="password"
             id="password"
           />
-          <button className="login-button" type="submit">
-            Se connecter
-          </button>
+          <div className="flex justify-around">
+            <button className="login-button" type="submit">
+              Se connecter
+            </button>
+          </div>
         </form>
         <div className="mt-4 flex flex-row w-[60%] justify-between">
           <Link className="text-[#F02828]" to="#">
