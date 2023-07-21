@@ -9,43 +9,33 @@ import Grid from "@mui/material/Grid";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Typography from "@mui/material/Typography";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
-import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import PropTypes from "prop-types";
 import Copyright from "../components/Copyright";
 
 const defaultTheme = createTheme();
 
-export default function LoginPage({ setUser }) {
+export default function LoginPage() {
   const API = import.meta.env.VITE_BACKEND_URL;
-
-  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-
-    await axios
-      .post(
+    try {
+      const data = new FormData(e.currentTarget);
+      const res = await axios.post(
         `${API}/login`,
         {
           email: data.get("email"),
           password: data.get("password"),
         },
         { withCredentials: true }
-      )
-      .then((res) => {
-        setUser({
-          id: res.data.user.id,
-          name: res.data.user.name,
-          email: res.data.user.email,
-        });
-        localStorage.setItem("userId", res.data.user.id);
-        localStorage.setItem("userName", res.data.user.name);
-        localStorage.setItem("userEmail", res.data.user.email);
-        navigate("/");
-      })
-      .catch((err) => console.error(err.response.data.message));
+      );
+      localStorage.setItem("userId", res.data.user.id);
+      localStorage.setItem("userName", res.data.user.name);
+      localStorage.setItem("userEmail", res.data.user.email);
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -138,8 +128,3 @@ export default function LoginPage({ setUser }) {
     </ThemeProvider>
   );
 }
-
-LoginPage.propTypes = {
-  setIsLogged: PropTypes.func.isRequired,
-  setUser: PropTypes.func.isRequired,
-};
