@@ -13,6 +13,7 @@ import ChapitrePage from "./pages/ChapitrePage";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
 import FAQPage from "./pages/FAQPage";
+import ParamPage from "./pages/ParamPage";
 
 // import des contexts
 import ChapitreContext from "./contexts/ChapitreContext";
@@ -37,6 +38,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/chapitre/:id" element={<ChapitrePage />} />
           <Route path="/faq" element={<FAQPage />} />
+          <Route path="/profil" element={<ParamPage />} />
           <Route path="*" element={<Page404 />} />
         </Routes>
         <ToastContainer />
