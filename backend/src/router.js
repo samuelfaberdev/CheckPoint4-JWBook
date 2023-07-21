@@ -29,9 +29,7 @@ router.get("/logout", userControllers.logout);
 router.post("/users", newUser, hashPassword, userControllers.postUser);
 router.get("/users", userControllers.getAllUser);
 router.get("/users/:id", userControllers.getOneUser);
-router.put("/users/:id", hashPassword, userControllers.putOneUser);
-router.put("/users/:id/password", hashPassword, userControllers.updatePwd);
-router.put("/users/:id/admin", userControllers.adminStatus);
+router.put("/users/:id", userControllers.putOneUser);
 router.delete("/users/:id", userControllers.deleteOneUser);
 
 // Gestion des chapitres

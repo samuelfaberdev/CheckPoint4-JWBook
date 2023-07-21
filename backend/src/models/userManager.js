@@ -22,26 +22,8 @@ const findOneUser = (id) => {
 };
 
 const updateUser = (user) => {
-  const SQL =
-    "UPDATE user SET lastname = ?, firstname = ?, email = ?, birthday = ?, adminStatus = ? WHERE id = ?";
-  return db.query(SQL, [
-    user.lastname,
-    user.firstname,
-    user.email,
-    user.birthday,
-    user.adminStatus || false,
-    user.id,
-  ]);
-};
-
-const updateUserPwd = (user) => {
-  const SQL = "UPDATE user SET hashedPassword = ? WHERE id = ?";
-  return db.query(SQL, [user.hashedPassword, user.id]);
-};
-
-const updateAdmin = (user) => {
-  const SQL = "UPDATE user SET adminStatus = ? WHERE id = ?";
-  return db.query(SQL, [user.adminStatus, user.id]);
+  const SQL = "UPDATE user SET name = ?, email = ? WHERE id = ?";
+  return db.query(SQL, [user.name, user.email, user.id]);
 };
 
 const deleteUser = (id) => {
@@ -55,7 +37,5 @@ module.exports = {
   findAllUser,
   findOneUser,
   updateUser,
-  updateUserPwd,
-  updateAdmin,
   deleteUser,
 };

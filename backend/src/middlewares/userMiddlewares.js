@@ -5,7 +5,7 @@ const newUser = (req, res, next) => {
     .findByEmail(req.body)
     .then(([rows]) => {
       if (rows.length > 0) {
-        res.json("L'utilisateur existe déjà");
+        res.json("Ce mail est déjà pris");
       } else {
         next();
       }
