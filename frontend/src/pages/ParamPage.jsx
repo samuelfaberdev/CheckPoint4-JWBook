@@ -61,6 +61,56 @@ export default function ParamPage() {
     }
   };
 
+  const handleSaveErase = async () => {
+    try {
+      await axios.post(
+        `${API}/login`,
+        {
+          email: localStorage.getItem("userEmail"),
+          password: password,
+        },
+        { withCredentials: true }
+      );
+      try {
+        toast.success("Sauvegarde supprimée !", {
+          position: "top-center",
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+        });
+        await axios.put(
+          `${API}/save/${localStorage.getItem("userId")}`,
+          {
+            save: null,
+          },
+          { withCredentials: true }
+        );
+        localStorage.removeItem("sauvegarde");
+      } catch (error) {
+        console.error(error);
+      }
+      setTimeout(() => {
+        window.location.reload();
+      }, 2000);
+    } catch (error) {
+      toast.warn("Mauvais mot de passe !", {
+        position: "top-center",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
+      console.error(error);
+    }
+  };
+
   return (
     <div className="flex flex-col text-white items-center justify-center h-full gap-4">
       <h1 className="text-4xl">Modifier votre profil</h1>
@@ -90,7 +140,7 @@ export default function ParamPage() {
           disabled
         />
         <label className="text-white" htmlFor="password">
-          Mot de passe
+          Mot de passe actuel
         </label>
         <input
           required
@@ -102,6 +152,13 @@ export default function ParamPage() {
         <div className="flex justify-around">
           <button className="login-button" type="submit">
             Modifier mon profil
+          </button>
+          <button
+            onClick={handleSaveErase}
+            className="login-button"
+            type="button"
+          >
+            Effacer ma sauvegarde
           </button>
         </div>
       </form>
