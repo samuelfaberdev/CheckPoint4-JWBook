@@ -124,14 +124,14 @@ export default function Navbar() {
           />
           FAQ
         </Link>
-        {/* <button className="flex">
+        <Link to="/profil" className="flex">
           <img
             className="px-3"
             src="/assets/images/navbar/logo_parametre.svg"
             alt=""
           />
-          Paramètres
-        </button> */}
+          Profil
+        </Link>
         <button onClick={logOut} className="flex">
           <img
             className="px-3"
