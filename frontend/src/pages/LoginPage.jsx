@@ -1,31 +1,20 @@
-import Avatar from "@mui/material/Avatar";
-import Button from "@mui/material/Button";
-import CssBaseline from "@mui/material/CssBaseline";
-import TextField from "@mui/material/TextField";
-import Link from "@mui/material/Link";
-import Paper from "@mui/material/Paper";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import Typography from "@mui/material/Typography";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { Link } from "react-router-dom";
+import { useState } from "react";
 import axios from "axios";
-import Copyright from "../components/Copyright";
-
-const defaultTheme = createTheme();
 
 export default function LoginPage() {
   const API = import.meta.env.VITE_BACKEND_URL;
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const data = new FormData(e.currentTarget);
       const res = await axios.post(
         `${API}/login`,
         {
-          email: data.get("email"),
-          password: data.get("password"),
+          email: email,
+          password: password,
         },
         { withCredentials: true }
       );
@@ -39,92 +28,46 @@ export default function LoginPage() {
   };
 
   return (
-    <ThemeProvider theme={defaultTheme}>
-      <Grid container component="main" sx={{ height: "100vh" }}>
-        <CssBaseline />
-        <Grid
-          item
-          xs={false}
-          sm={4}
-          md={7}
-          sx={{
-            backgroundImage: "url(/assets/background/main.png)",
-            backgroundRepeat: "no-repeat",
-            backgroundColor: (t) =>
-              t.palette.mode === "light"
-                ? t.palette.grey[50]
-                : t.palette.grey[900],
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
-          <Box
-            sx={{
-              my: 8,
-              mx: 4,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
-              <LockOutlinedIcon />
-            </Avatar>
-            <Typography component="h1" variant="h5">
-              Connexion
-            </Typography>
-            <Box
-              component="form"
-              noValidate
-              onSubmit={handleLogin}
-              sx={{ mt: 1 }}
-            >
-              <TextField
-                margin="normal"
-                required
-                fullWidth
-                id="email"
-                label="Adresse mail"
-                name="email"
-                autoComplete="email"
-                autoFocus
-              />
-              <TextField
-                margin="normal"
-                required
-                fullWidth
-                name="password"
-                label="Mot de passe"
-                type="password"
-                id="password"
-                autoComplete="current-password"
-              />
-              <Button
-                type="submit"
-                fullWidth
-                variant="contained"
-                sx={{ mt: 3, mb: 2 }}
-              >
-                Se connecter
-              </Button>
-              <Grid container>
-                <Grid item xs>
-                  <Link href="#" variant="body2" disabled="disabled">
-                    Mot de passe oublié ?
-                  </Link>
-                </Grid>
-                <Grid item>
-                  <Link href="/signup" variant="body2">
-                    {"Inscription"}
-                  </Link>
-                </Grid>
-              </Grid>
-              <Copyright sx={{ mt: 5 }} />
-            </Box>
-          </Box>
-        </Grid>
-      </Grid>
-    </ThemeProvider>
+    <div className="flex h-[100vh] w-full">
+      <div className="bg-main bg-cover bg-center w-[60%]" />
+      <div className="flex flex-col justify-center items-center w-[40%] bg-black">
+        <form
+          className="flex flex-col gap-4 text-xl w-[60%]"
+          onSubmit={handleLogin}
+        >
+          <label className="text-white" htmlFor="email">
+            Email
+          </label>
+          <input
+            className="login-input"
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            type="email"
+            id="email"
+          />
+          <label className="text-white" htmlFor="password">
+            Mot de passe
+          </label>
+          <input
+            className="login-input"
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            type="password"
+            id="password"
+          />
+          <button className="login-button" type="submit">
+            Se connecter
+          </button>
+        </form>
+        <div className="mt-4 flex flex-row w-[60%] justify-between">
+          <Link className="text-[#F02828]" to="#">
+            Mot de passe oublié ?
+          </Link>
+          <Link className="text-[#F02828]" to="/signup">
+            Inscription
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
