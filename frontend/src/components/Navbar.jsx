@@ -94,16 +94,19 @@ export default function Navbar() {
           />
           Commencer à lire
         </button>
-        {import.meta.env.VITE_FRONTEND_URL !== window.location.href && (
-          <button onClick={handleSave} className="flex">
-            <img
-              className="px-3 h-[24px]"
-              src="/assets/images/navbar/logo_savegame.png"
-              alt=""
-            />
-            Sauvegarder
-          </button>
-        )}
+        {import.meta.env.VITE_FRONTEND_URL !== window.location.href &&
+          import.meta.env.VITE_FRONTEND_URL + "faq" !== window.location.href &&
+          import.meta.env.VITE_FRONTEND_URL + "profil" !==
+            window.location.href && (
+            <button onClick={handleSave} className="flex">
+              <img
+                className="px-3 h-[24px]"
+                src="/assets/images/navbar/logo_savegame.png"
+                alt=""
+              />
+              Sauvegarder
+            </button>
+          )}
         {getSauvegarde && (
           <button onClick={handleLoad} className="flex">
             <img
