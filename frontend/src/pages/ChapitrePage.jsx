@@ -1,23 +1,21 @@
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { useEffect, useState } from "react";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { useEffect, useState, useContext } from "react";
+import { toast } from "react-toastify";
+import ChapitreContext from "../contexts/ChapitreContext";
 
 export default function ChapitrePage() {
   const API = import.meta.env.VITE_BACKEND_URL;
-  const { id } = useParams();
   const navigate = useNavigate();
+  const { id } = useParams();
+
   const [isLoading, setIsLoading] = useState(true);
-  const [chapitre, setChapitre] = useState({
-    id: id,
-  });
+  const { chapitre, setChapitre } = useContext(ChapitreContext);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const data = await axios.get(`${API}/chapters/${id}`);
-        console.log(data.data.chapter);
         setChapitre(data.data.chapter);
         setIsLoading(false);
       } catch (error) {
@@ -25,16 +23,36 @@ export default function ChapitrePage() {
       }
     };
     fetchData();
-  }, [isLoading]);
+  }, [isLoading, id, setChapitre, API]);
 
-  const handleInputSubmit = (e) => {
+  const handleVictory = () => {
+    toast.success(
+      "Bravo ! Tu as fini cette aventure avec brio ! A bientôt pour une autre aventure !",
+      {
+        position: "top-center",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      }
+    );
+    setTimeout(() => {
+      navigate(`/`);
+      window.location.reload();
+    }, 2000);
+  };
+
+  const handleCodeSubmit = (e) => {
     e.preventDefault();
     if (
       +document.querySelector(".chapter-input").value === chapitre.choice1goto
     ) {
       toast.success("Bien joué !", {
         position: "top-center",
-        autoClose: 3000,
+        autoClose: 2000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -49,7 +67,7 @@ export default function ChapitrePage() {
     } else {
       toast.warn("Essaye encore !", {
         position: "top-center",
-        autoClose: 3000,
+        autoClose: 2000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -81,7 +99,7 @@ export default function ChapitrePage() {
         </div>
         {chapitre.input === 1 ? (
           <form
-            onSubmit={handleInputSubmit}
+            onSubmit={handleCodeSubmit}
             className="flex flex-col items-center justify-center gap-4"
           >
             <input
@@ -96,12 +114,20 @@ export default function ChapitrePage() {
               {chapitre.choice1content}
             </button>
           </form>
-        ) : (
+        ) : chapitre.id !== 11 ? (
           <button
             onClick={() => {
               navigate(`/chapitre/${chapitre.choice1goto}`);
               window.location.reload();
             }}
+            type="button"
+            className="chapter-button"
+          >
+            {chapitre.choice1content}
+          </button>
+        ) : (
+          <button
+            onClick={handleVictory}
             type="button"
             className="chapter-button"
           >
@@ -134,7 +160,6 @@ export default function ChapitrePage() {
           </button>
         )}
       </div>
-      <ToastContainer />
     </div>
   );
 }
