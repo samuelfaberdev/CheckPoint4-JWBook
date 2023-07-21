@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useContext } from "react";
 import ChapitreContext from "../contexts/ChapitreContext";
+import axios from "axios";
 
 export default function Navbar() {
+  const API = import.meta.env.VITE_BACKEND_URL;
   const navigate = useNavigate();
   const { chapitre } = useContext(ChapitreContext);
 
@@ -33,7 +35,7 @@ export default function Navbar() {
     }, 2000);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     toast.success("Avancée sauvegardée !", {
       position: "top-center",
       autoClose: 2000,
@@ -44,8 +46,18 @@ export default function Navbar() {
       progress: undefined,
       theme: "dark",
     });
-
     localStorage.setItem("sauvegarde", chapitre.id);
+    try {
+      await axios.put(
+        `${API}/save/${localStorage.getItem("userId")}`,
+        {
+          save: chapitre.id,
+        },
+        { withCredentials: true }
+      );
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleLoad = () => {

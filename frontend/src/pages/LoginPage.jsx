@@ -22,6 +22,9 @@ export default function LoginPage() {
       localStorage.setItem("userId", res.data.user.id);
       localStorage.setItem("userName", res.data.user.name);
       localStorage.setItem("userEmail", res.data.user.email);
+      if (res.data.user.save !== null) {
+        localStorage.setItem("sauvegarde", res.data.user.save);
+      }
       window.location.reload();
     } catch (error) {
       toast.warn("Mauvais login ou mot de passe !", {

@@ -63,6 +63,27 @@ const putOneUser = (req, res) => {
     });
 };
 
+const putSaveOneUser = (req, res) => {
+  const user = req.body;
+  user.id = parseInt(req.params.id, 10);
+
+  userManager
+    .updateSaveUser({
+      ...user,
+    })
+    .then(([result]) => {
+      if (result.affectedRows === 0) {
+        res.sendStatus(404);
+      } else {
+        res.status(200).json({ user });
+      }
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send("Oups, le serveur est en panne");
+    });
+};
+
 const deleteOneUser = async (req, res, next) => {
   const { id } = req.params;
   try {
@@ -88,6 +109,7 @@ module.exports = {
   getAllUser,
   getOneUser,
   putOneUser,
+  putSaveOneUser,
   deleteOneUser,
   logout,
 };

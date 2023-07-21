@@ -35,5 +35,6 @@ router.delete("/users/:id", userControllers.deleteOneUser);
 // Gestion des chapitres
 
 router.get("/chapters/:id", chapterControllers.getOneChapter);
+router.put("/save/:id", userControllers.putSaveOneUser);
 
 module.exports = router;

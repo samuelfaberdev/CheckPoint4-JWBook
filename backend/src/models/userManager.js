@@ -26,6 +26,11 @@ const updateUser = (user) => {
   return db.query(SQL, [user.name, user.email, user.id]);
 };
 
+const updateSaveUser = (user) => {
+  const SQL = "UPDATE user SET save = ? WHERE id = ?";
+  return db.query(SQL, [user.save, user.id]);
+};
+
 const deleteUser = (id) => {
   const SQL = "DELETE FROM user WHERE id = ?";
   return db.query(SQL, [id]);
@@ -37,5 +42,6 @@ module.exports = {
   findAllUser,
   findOneUser,
   updateUser,
+  updateSaveUser,
   deleteUser,
 };
