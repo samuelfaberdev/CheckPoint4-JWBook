@@ -1,13 +1,68 @@
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { useContext } from "react";
+import ChapitreContext from "../contexts/ChapitreContext";
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const { chapitre } = useContext(ChapitreContext);
+
+  const getSauvegarde = localStorage.getItem("sauvegarde");
 
   const logOut = () => {
     localStorage.clear();
     navigate("/");
     window.location.reload();
+  };
+
+  const handleNewGame = () => {
+    toast.success("Lancement de la nouvelle partie en cours !", {
+      position: "top-center",
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "dark",
+    });
+    setTimeout(() => {
+      navigate(`/chapitre/1`);
+      window.location.reload();
+    }, 2000);
+  };
+
+  const handleSave = () => {
+    toast.success("Avancée sauvegardée !", {
+      position: "top-center",
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "dark",
+    });
+
+    localStorage.setItem("sauvegarde", chapitre.id);
+  };
+
+  const handleLoad = () => {
+    toast.success("Chargement de la dernière sauvegarde en cours !", {
+      position: "top-center",
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "dark",
+    });
+    setTimeout(() => {
+      navigate(`/chapitre/${getSauvegarde}`);
+      window.location.reload();
+    }, 2000);
   };
 
   return (
@@ -23,20 +78,42 @@ export default function Navbar() {
           <br />
           {localStorage.getItem("userName")}
         </h1>
-        <button
-          onClick={() => {
-            navigate(`/chapitre/1`);
-            window.location.reload();
-          }}
-          className="flex"
-        >
+        <button onClick={() => navigate("/")} className="flex">
+          <img
+            className="px-3 h-[24px]"
+            src="/assets/images/navbar/logo_home.png"
+            alt=""
+          />
+          Home
+        </button>
+        <button onClick={handleNewGame} className="flex">
           <img
             className="px-3 h-[24px]"
             src="/assets/images/navbar/logo_newgame.png"
             alt=""
           />
-          Nouvelle partie
+          Commencer à lire
         </button>
+        {import.meta.env.VITE_FRONTEND_URL !== window.location.href && (
+          <button onClick={handleSave} className="flex">
+            <img
+              className="px-3 h-[24px]"
+              src="/assets/images/navbar/logo_savegame.png"
+              alt=""
+            />
+            Sauvegarder
+          </button>
+        )}
+        {getSauvegarde && (
+          <button onClick={handleLoad} className="flex">
+            <img
+              className="px-3 h-[24px]"
+              src="/assets/images/navbar/logo_loadgame.png"
+              alt=""
+            />
+            Recharger lecture
+          </button>
+        )}
       </div>
       <div className=" flex flex-col gap-8">
         <Link to="/faq" className="flex">
