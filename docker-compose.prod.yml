@@ -39,6 +39,7 @@ services:
       DB_USER: "harry"
       DB_PASSWORD: "potter"
       DB_NAME: "jwbook"
+      SECRET_JWT: "dino"
     volumes:
       - ./backend/src/:/app/src/
 
