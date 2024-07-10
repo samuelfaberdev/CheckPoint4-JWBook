@@ -1,0 +1,19 @@
+{
+  "name": "cp4-jwbook",
+  "version": "1.0.0a",
+  "description": "## Team",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"cd ./frontend/ && npm run dev\" \"cd ./backend/ && npm run dev\"",
+    "front": "cd ./frontend/ && npm run dev",
+    "back": "cd ./backend/ && npm run dev",
+    "migrate": "cd ./backend/ && node migrate.js",
+    "install": "concurrently \"cd ./frontend/ && npm i\" \"cd ./backend/ && npm i\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
