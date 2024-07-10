@@ -19,22 +19,28 @@ const {
 
 const chapterControllers = require("./controllers/chapterControllers");
 
+// Test route
+
+router.get("/api", function (req, res) {
+  res.send("hello world");
+});
+
 // Gestion login/logout des utilisateurs (admin et user)
 
-router.post("/login", recognizeUser, verifyPassword);
-router.get("/logout", userControllers.logout);
+router.post("/api/login", recognizeUser, verifyPassword);
+router.get("/api/logout", userControllers.logout);
 
 // Gestion utilisateurs
 
-router.post("/users", newUser, hashPassword, userControllers.postUser);
-router.get("/users", userControllers.getAllUser);
-router.get("/users/:id", userControllers.getOneUser);
-router.put("/users/:id", userControllers.putOneUser);
-router.delete("/users/:id", userControllers.deleteOneUser);
+router.post("/api/users", newUser, hashPassword, userControllers.postUser);
+router.get("/api/users", userControllers.getAllUser);
+router.get("/api/users/:id", userControllers.getOneUser);
+router.put("/api/users/:id", userControllers.putOneUser);
+router.delete("/api/users/:id", userControllers.deleteOneUser);
 
 // Gestion des chapitres
 
-router.get("/chapters/:id", chapterControllers.getOneChapter);
-router.put("/save/:id", userControllers.putSaveOneUser);
+router.get("/api/chapters/:id", chapterControllers.getOneChapter);
+router.put("/api/save/:id", userControllers.putSaveOneUser);
 
 module.exports = router;
