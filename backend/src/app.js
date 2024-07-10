@@ -17,7 +17,7 @@ const cors = require("cors");
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL ?? "http://localhost:8000",
+    origin: process.env.FRONTEND_URL ?? "http://localhost:8300",
     optionsSuccessStatus: 200,
     credentials: true,
   })
