@@ -28,7 +28,7 @@ services:
         condition: service_healthy
         restart: true
     build: ./backend
-    command: sh -c "npm run migrate && npm run start"
+    command: sh -c "npm run start"
     expose:
       - 5000
     environment:
