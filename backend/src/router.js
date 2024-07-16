@@ -15,7 +15,8 @@ const { newUser, recognizeUser } = require("./middlewares/userMiddlewares");
 const {
   hashPassword,
   verifyPassword,
-} = require("./controllers/authControllers");
+  verifyToken,
+} = require("./middlewares/authMiddlewares");
 
 const chapterControllers = require("./controllers/chapterControllers");
 
@@ -30,9 +31,14 @@ router.get("/api", function (req, res) {
 router.post("/api/login", recognizeUser, verifyPassword);
 router.get("/api/logout", userControllers.logout);
 
-// Gestion utilisateurs
+// Gestion inscription utilisateur
 
 router.post("/api/users", newUser, hashPassword, userControllers.postUser);
+
+// authentication wall : verifyToken is activated for each route after this line
+router.use(verifyToken);
+
+// Gestion des utilisateurs
 router.get("/api/users", userControllers.getAllUser);
 router.get("/api/users/:id", userControllers.getOneUser);
 router.put("/api/users/:id", userControllers.putOneUser);
