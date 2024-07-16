@@ -1,6 +1,6 @@
-import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { useEffect, useState, useContext } from "react";
+import { useContext, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import ChapitreContext from "../contexts/ChapitreContext";
 
@@ -15,7 +15,9 @@ export default function ChapitrePage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await axios.get(`${API}/chapters/${id}`);
+        const data = await axios.get(`${API}/chapters/${id}`, {
+          withCredentials: true,
+        });
         setChapitre(data.data.chapter);
         setIsLoading(false);
       } catch (error) {
