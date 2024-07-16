@@ -5,8 +5,10 @@ WORKDIR /app
 
 ENV PATH /app/node_modules/.bin:$PATH
 
-# ARG VITE_BACKEND_URL=${VITE_BACKEND_URL}
-# ENV VITE_BACKEND_URL=${VITE_BACKEND_URL}
+COPY ./public /app/public
+COPY ./src /app/src
+COPY ./*.js /app/
+COPY ./*.json /app/
+COPY ./*.html /app/
 
-COPY ./ /app
 RUN npm install
