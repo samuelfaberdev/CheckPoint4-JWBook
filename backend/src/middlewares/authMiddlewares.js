@@ -50,10 +50,7 @@ const verifyPassword = (req, res) => {
 
 const verifyToken = (req, res, next) => {
   try {
-    console.info(req.cookies);
     const { token } = req.cookies;
-
-    console.info(token);
 
     if (!token) {
       res.status(401).json({ message: "Pas de token" });
@@ -61,11 +58,9 @@ const verifyToken = (req, res, next) => {
 
     req.auth = jwt.verify(token, process.env.SECRET_JWT);
 
-    console.info(req.auth);
-
     next();
   } catch (error) {
-    res.status(401).json({ message: "Token invalide 2" });
+    res.status(401).json({ message: "Token invalide" });
   }
 };
 
